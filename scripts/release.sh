@@ -34,6 +34,7 @@ setting() { xcodebuild -project "$ROOT/Saybar.xcodeproj" -scheme Saybar -configu
 
 cd "$ROOT"
 [ -z "$(git status --porcelain)" ] || [ "$DRY_RUN" = "--dry-run" ] || fail "commit or stash your changes first"
+[ ! -e "/Volumes/$APP_NAME" ] || fail "eject the $APP_NAME disk image mounted at /Volumes/$APP_NAME first"
 BUNDLE_ID="$(setting PRODUCT_BUNDLE_IDENTIFIER)"
 [[ "$BUNDLE_ID" != com.example.* ]] || [ "$DRY_RUN" = "--dry-run" ] || fail "choose the real bundle identifier first (it's still $BUNDLE_ID)"
 
@@ -89,11 +90,8 @@ if [ "$DRY_RUN" != "--dry-run" ]; then
 fi
 
 echo "Making the disk image…"
-STAGE="$OUT/dmg"
-mkdir -p "$STAGE" && cp -R "$APP" "$STAGE/$APP_NAME.app" && ln -s /Applications "$STAGE/Applications"
 DMG="$OUT/$APP_NAME-$VERSION.dmg"
-hdiutil create -quiet -volname "$APP_NAME" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
-rm -rf "$STAGE"
+"$ROOT/scripts/make-dmg.sh" "$APP" "$DMG" "$WORK"
 
 if [ "$DRY_RUN" = "--dry-run" ]; then
     echo "Dry run done: $DMG (not signed for distribution, not notarised, no update feed)."

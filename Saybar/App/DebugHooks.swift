@@ -19,6 +19,8 @@ import SwiftUI
 ///   -forceSimilaritySorting YES       sort as if Apple Intelligence were off
 ///   -SaybarDebugOpenNotes YES         open the Notes window ("graph" opens it on the graph)
 ///   -SaybarDebugWindowShots <dir>     screenshot the Notes window in set states, light and dark
+///   -SaybarDebugDemoNotes <json>      open the Notes window on a temporary store of invented notes;
+///                                     with -SaybarDebugWindowShots, that window is the one shot
 ///   -SaybarDebugPanelShots <dir>      screenshot a toast (never saved), the capture pill as it opens
 ///                                     and closes, and Settings, light and dark
 ///   -SaybarDebugTransitionProbe <d>   time the first opening of a note's detail card, then film one
@@ -75,7 +77,16 @@ enum DebugHooks {
                 Task { await TransitionProbe.run(notesWindow: notesWindow, into: URL(filePath: path)) }
             }
         }
-        if let path = defaults.string(forKey: "SaybarDebugWindowShots") {
+        if let demo = defaults.string(forKey: "SaybarDebugDemoNotes") {
+            let shots = defaults.string(forKey: "SaybarDebugWindowShots")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                Task {
+                    guard let window = await DemoNotes.open(from: URL(filePath: demo)), let shots else { return }
+                    try? await Task.sleep(for: .seconds(1.5))
+                    await WindowShots.run(notesWindow: window, into: URL(filePath: shots))
+                }
+            }
+        } else if let path = defaults.string(forKey: "SaybarDebugWindowShots") {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 Task { await WindowShots.run(notesWindow: notesWindow, into: URL(filePath: path)) }
             }

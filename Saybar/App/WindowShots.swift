@@ -70,6 +70,7 @@ enum WindowShots {
                     graph.debugHoverBusiestNote()
                     try? await Task.sleep(for: .seconds(0.5))
                 }
+                window.makeFirstResponder(nil)   // no focus ring on the search field in the picture
                 do {
                     try await capture(window, to: directory.appending(path: "\(stage.name)-\(scheme).png"))
                 } catch {
