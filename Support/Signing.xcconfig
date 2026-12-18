@@ -1,0 +1,8 @@
+// Signing for local builds. To build and run with your own Apple developer team, create
+// Support/Signing.local.xcconfig (it is not checked in) containing one line:
+//
+//   DEVELOPMENT_TEAM = YOURTEAMID
+//
+// Without it, Xcode signs the app to run on this Mac only.
+#include "Distribution.xcconfig"
+#include? "Signing.local.xcconfig"

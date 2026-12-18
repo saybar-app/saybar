@@ -1,0 +1,10 @@
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.profraw
+Support/Signing.local.xcconfig
+Support/PublicExport.local.json
+images/

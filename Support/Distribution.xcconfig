@@ -1,0 +1,13 @@
+// Where updates come from and where the source lives. Empty values switch updates off and hide
+// the Source Code button. In xcconfig files "//" starts a comment, so write URLs with $() in the
+// middle of the slashes, for example: https:/$()/example.com/appcast.xml
+//
+// SAYBAR_UPDATE_PUBLIC_KEY is the public half of the update-signing key that Sparkle's
+// generate_keys tool prints; the private half stays in the keychain of the Mac that releases.
+//
+// The feed is set for Release builds only, so a Debug build never offers to replace itself
+// with a published release.
+SAYBAR_UPDATE_FEED_URL =
+SAYBAR_UPDATE_FEED_URL[config=Release] = https:/$()/saybar.app/appcast.xml
+SAYBAR_UPDATE_PUBLIC_KEY = K0OTeOTkJl4+m0DAQ+ma/77uugPNE6Q/1S/kQHjMGP4=
+SAYBAR_SOURCE_URL = https:/$()/github.com/saybar-app/saybar
